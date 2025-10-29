@@ -1,5 +1,5 @@
-//Name: 
-//Student# : 
+//Name: Jayden Bergstrome
+//Student# : A01434566
 
 #include <iostream>
 #include <vector>
