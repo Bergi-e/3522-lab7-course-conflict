@@ -23,9 +23,56 @@ void printSchedule(const vector<Course>& courses)
     copy(courses.begin(), courses.end(), ostream_iterator<Course>(cout, "\n"));
 }
 
+// Used to keep original day char and accessible times
+struct CourseEntry
+{
+    Course course;
+    char dayChar;
+    unsigned int start_time;
+    unsigned int finish_time;
+};
+
 int main () {
-    //TODO read from courses.txt
-    //TODO store data in an STL container
+
+    ifstream fin("../courses.txt");
+    if (!fin)
+    {
+        cerr << "Error opening file" << endl;
+        return 1;
+    }
+
+    vector<CourseEntry> entries;
+    string title;
+    char dayChar;
+    unsigned int start_time;
+    unsigned int finish_time;
+
+    while (fin
+        >> title
+        >> dayChar
+        >> start_time
+        >> finish_time)
+    {
+        Course::dayOfWeek dayEnum = Course::MON; // default
+        switch (dayChar)
+        {
+            case 'M': dayEnum = Course::MON; break;
+            case 'T': dayEnum = Course::TUE; break;
+            case 'W': dayEnum = Course::WED; break;
+            case 'R': dayEnum = Course::THUR; break;
+            case 'F': dayEnum = Course::FRI; break;
+            default:
+                cerr << "Invalid day of week" << endl;
+                dayEnum = Course::MON;
+                break;
+        }
+
+        Course c(title, dayEnum, start_time, finish_time);
+        CourseEntry e { c, dayChar, start_time, finish_time };
+        entries.push_back(e);
+    }
+    fin.close();
+
     //TODO sort your STL container with the sort algorithm
     //TODO implement code to determine schedule conflicts
     //TODO print out schedule conflicts
