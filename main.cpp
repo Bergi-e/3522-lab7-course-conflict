@@ -16,11 +16,11 @@ using namespace std;
 
 /*
  * print schedule - outputs course schedule to the screen
- * @param - add any new parameters you need
+ * @param courses Creates a vector for courses
  */
-void printSchedule()
+void printSchedule(const vector<Course>& courses)
 {
-    //TODO implement your print using the copy algorithm, 2 iterators, and an ostream_iterator
+    copy(courses.begin(), courses.end(), ostream_iterator<Course>(cout, "\n"));
 }
 
 int main () {
