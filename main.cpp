@@ -32,11 +32,13 @@ struct CourseEntry
     unsigned int finish_time;
 };
 
-static bool timeOverlap(unsigned int aStart, unsigned int aEnd, unsigned int bStart, unsigned int bEnd) {
+static bool timeOverlap(unsigned int aStart, unsigned int aEnd, unsigned int bStart, unsigned int bEnd)
+{
     return (aStart < bEnd) && (bStart < aEnd);
 }
 
-int main () {
+int main ()
+{
 
     ifstream fin("../courses.txt");
     if (!fin)
@@ -83,8 +85,6 @@ int main () {
             return a.course < b.course;
         });
 
-    //TODO implement code to determine schedule conflicts
-
     vector<pair<Course, Course>> conflicts;
     for (size_t i = 0; i < entries.size(); i++)
     {
@@ -104,14 +104,17 @@ int main () {
     }
 
 
-    if (!conflicts.empty()) {
+    if (!conflicts.empty())
+    {
         cout << "Schedule Conflicts Found:\n\n";
-        for (const auto &p : conflicts) {
+        for (const auto &p : conflicts)
+        {
             cout << "CONFLICT:\n";
             cout << p.first << "\n";
             cout << p.second << "\n\n";
         }
-    } else {
+    } else
+    {
         cout << "No schedule conflicts found.\n\n";
     }
 
