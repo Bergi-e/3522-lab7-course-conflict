@@ -103,9 +103,25 @@ int main () {
 
     }
 
-    //TODO print out schedule conflicts
-    //TODO print out schedule
-    cout << "Find the TODOs in the code and implement them." << endl;
-    cout << "Add/modify any functions/code you need to complete your task." << endl;
+
+    if (!conflicts.empty()) {
+        cout << "Schedule Conflicts Found:\n\n";
+        for (const auto &p : conflicts) {
+            cout << "CONFLICT:\n";
+            cout << p.first << "\n";
+            cout << p.second << "\n\n";
+        }
+    } else {
+        cout << "No schedule conflicts found.\n\n";
+    }
+
+
+    vector<Course> sortedCourses;
+    sortedCourses.reserve(entries.size());
+    for (const auto &e : entries) sortedCourses.push_back(e.course);
+
+    cout << "Complete Schedule (sorted):\n";
+    printSchedule(sortedCourses);
+
     return 0;
 }
