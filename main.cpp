@@ -74,6 +74,13 @@ int main () {
     fin.close();
 
     //TODO sort your STL container with the sort algorithm
+
+    sort(entries.begin(), entries.end(),
+        [](const CourseEntry &a, const CourseEntry &b)
+        {
+            return a.course < b.course;
+        });
+
     //TODO implement code to determine schedule conflicts
     //TODO print out schedule conflicts
     //TODO print out schedule
