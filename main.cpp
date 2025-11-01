@@ -32,6 +32,10 @@ struct CourseEntry
     unsigned int finish_time;
 };
 
+static bool timeOverlap(unsigned int aStart, unsigned int aEnd, unsigned int bStart, unsigned int bEnd) {
+    return (aStart < bEnd) && (bStart < aEnd);
+}
+
 int main () {
 
     ifstream fin("../courses.txt");
@@ -73,8 +77,6 @@ int main () {
     }
     fin.close();
 
-    //TODO sort your STL container with the sort algorithm
-
     sort(entries.begin(), entries.end(),
         [](const CourseEntry &a, const CourseEntry &b)
         {
@@ -82,6 +84,25 @@ int main () {
         });
 
     //TODO implement code to determine schedule conflicts
+
+    vector<pair<Course, Course>> conflicts;
+    for (size_t i = 0; i < entries.size(); i++)
+    {
+        for (size_t j = i + 1; j < entries.size(); j++)
+        {
+            if (entries[i].dayChar != entries[j].dayChar) continue;
+
+            if (timeOverlap(entries[i].start_time,
+                            entries[i].finish_time,
+                            entries[j].start_time,
+                            entries[j].finish_time))
+            {
+                conflicts.emplace_back(entries[i].course, entries[j].course);
+            }
+        }
+
+    }
+
     //TODO print out schedule conflicts
     //TODO print out schedule
     cout << "Find the TODOs in the code and implement them." << endl;
