@@ -1,4 +1,5 @@
 #include "Course.hpp"
+#include <utility>
 
 using namespace std;
 
@@ -10,7 +11,10 @@ Course::Course (const Course & m) : title (m.title), day (m.day), start_time (m.
 }
 
 Course & Course::operator =(Course m) {
-    //TODO implement the operator
+    swap(title, m.title);
+    swap(day, m.day);
+    swap(start_time, m.start_time);
+    swap(finish_time, m.finish_time);
     return *this;
 }
 bool Course::operator == (const Course & m) const {
